@@ -1,6 +1,6 @@
 # Maintainer: Max Meyer <maxmeyer@users.noreply.github.com>
 pkgname=local_pac
-pkgver=0.0.1
+pkgver=0.0.2
 pkgrel=1
 pkgdesc="local pacfile serving server"
 arch=(i686 x86_64)
@@ -10,7 +10,7 @@ depends=(ruby)
 makedepends=(rubygems filegen)
 source=(http://gems.rubyforge.org/gems/$pkgname-$pkgver.gem)
 noextract=($pkgname-$pkgver.gem)
-md5sums=()
+sha256sums=('fee945f21f86f74b52cff1f6045dd294af50e71f9cd530c8e1813c41972c77e3')
 
 package() {
   cd "$srcdir"
@@ -20,16 +20,19 @@ package() {
   _systemd_dir=/usr/lib/systemd/system
   _bin_dir=/usr/bin
 
-  install -d ${srcdir}/$_library_dir 
-  gem install --env-shebang --wrappers --no-ri --no-rdoc --install-dir ${srcdir}/${_library_dir} $pkgname 
+  install -d ${pkgdir}/$_library_dir 
+  install -d ${pkgdir}/$_bin_dir 
+  install -d ${pkgdir}/$_systemd_dir 
 
-  SOFTWARE_BINARY=$_library_dir/gems/${pkgname}-${pkgver}/bin/${pkgname} SOFTWARE_LIB=/usr/lib/local_pac filegen  ${_share_dir}/archlinux/startup.erb > ${srcdir}/${_bin_dir}/${pkgname}
+  gem install --env-shebang --wrappers --no-ri --no-rdoc --install-dir ${pkgdir}/${_library_dir} $pkgname 
 
-  chmod a+x ${srcdir}/${_bin_dir}/${pkgname}
-  rm -r ${srcdir}/${_library_dir}/cache
+  SOFTWARE_BINARY=$_library_dir/gems/${pkgname}-${pkgver}/bin/${pkgname} SOFTWARE_LIB=/usr/lib/local_pac filegen  ${pkgdir}${_share_dir}/archlinux/startup.erb > ${pkgdir}${_bin_dir}/${pkgname}
 
-  install ${srcdir}/$_share_dir/systemd/${pkgname}.service ${srcdir}/$_systemd_dir
-  install ${srcdir}/$_share_dir/systemd/${pkgname}.socket ${srcdir}/$_systemd_dir
+  chmod a+x ${pkgdir}/${_bin_dir}/${pkgname}
+  rm -r ${pkgdir}/${_library_dir}/cache
+
+  install ${pkgdir}/$_share_dir/systemd/${pkgname}.service ${pkgdir}/$_systemd_dir
+  install ${pkgdir}/$_share_dir/systemd/${pkgname}.socket ${pkgdir}/$_systemd_dir
 }
 
 # vim:set ts=2 sw=2 et:
