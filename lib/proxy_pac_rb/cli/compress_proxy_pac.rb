@@ -1,7 +1,7 @@
 # encoding: utf-8
 module ProxyPacRb
   module Cli
-    # Find proxy for url
+    # Compress proxy pac
     class CompressProxyPac < Thor::Group
       include Shared
 
