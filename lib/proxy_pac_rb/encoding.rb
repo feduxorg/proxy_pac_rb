@@ -8,14 +8,14 @@ module ProxyPacRb
   module Encoding
     # Return the string as UTF-8
     #
-    # Binary strings - e.g. HTTP response bodies - are expected to contain UTF-8.
+    # Binary strings - e.g. HTTP response bodies - and US-ASCII strings - e.g.
+    # files read in the C locale - are expected to contain UTF-8.
     def encode(string)
-      return string.encode(::Encoding::UTF_8) unless string.encoding == ::Encoding::BINARY
-
-      data = string.dup.force_encoding(::Encoding::UTF_8)
+      data = string
+      data = string.dup.force_encoding(::Encoding::UTF_8) if [::Encoding::BINARY, ::Encoding::US_ASCII].include?(string.encoding)
       raise ::Encoding::UndefinedConversionError, 'proxy.pac is not valid UTF-8' unless data.valid_encoding?
 
-      data
+      data.encode(::Encoding::UTF_8)
     end
   end
 end

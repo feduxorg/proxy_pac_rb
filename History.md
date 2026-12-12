@@ -7,6 +7,7 @@
     valid terser options.
   * activesupport 7.2+, excon 1.3+, thor 1.5+ and contracts 0.17+ are required
   * "pprb" exits with status 1 on usage errors
+  * proxy.pac files which are not valid UTF-8 (e.g. Latin-1) are rejected
   * On JRuby compressing needs Node.js and EXECJS_RUNTIME=Node
   New:
   * Support the mini_racer runtime (#9)

@@ -36,6 +36,8 @@ module ProxyPacRb
       end
 
       def call(properties, *args)
+        args = args.map { |arg| arg.is_a?(String) ? encode(arg) : arg }
+
         translate { context.eval("#{properties}.apply(this, #{::JSON.generate(args)})") }
       end
 

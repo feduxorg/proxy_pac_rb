@@ -76,12 +76,14 @@ module ProxyPacRb
 
         self
       rescue => err
+        # source might be binary, which cannot be mixed with the UTF-8 message
+        source = proxy_pac.source.to_s.dup.force_encoding('UTF-8').scrub
         message = if proxy_pac.type? :string
-                    %(proxy.pac is only given as string "#{proxy_pac.source}" cannot be parsed:\n#{err.message}".)
+                    %(proxy.pac is only given as string "#{source}" cannot be parsed:\n#{err.message}".)
                   elsif proxy_pac.type? :url
-                    %(proxy.pac-url "#{proxy_pac.source}" cannot be parsed:\n#{err.message}".)
+                    %(proxy.pac-url "#{source}" cannot be parsed:\n#{err.message}".)
                   else
-                    %(proxy.pac-file "#{proxy_pac.source}" cannot be parsed:\n#{err.message}".)
+                    %(proxy.pac-file "#{source}" cannot be parsed:\n#{err.message}".)
                   end
 
         raise LinterError, message

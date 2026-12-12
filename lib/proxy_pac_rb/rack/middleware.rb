@@ -44,18 +44,22 @@ module ProxyPacRb
 
       def read(body)
         # rack 3: "to_ary" closes the body itself
-        return body.to_ary.join if body.respond_to?(:to_ary)
+        return join(body.to_ary) if ::Rack.release >= '3' && body.respond_to?(:to_ary)
 
         read_and_close(body)
       end
 
       def read_and_close(body)
         # "body" only needs to respond to "each", "map" might not be available
-        content = +''
-        body.each { |part| content << part.b }
-        content
+        # "body" only needs to respond to "each"
+        join(body.enum_for(:each).to_a)
       ensure
         body.close if body.respond_to?(:close)
+      end
+
+      # parts might differ in their encoding, so join them byte wise
+      def join(parts)
+        parts.map(&:b).join
       end
 
       def update_content_length(headers, content)

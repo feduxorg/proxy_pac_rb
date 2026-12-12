@@ -47,6 +47,8 @@ module ProxyPacRb
         return [status, content] if proxy_pac.valid?
 
         [500, proxy_pac.message]
+      rescue StandardError => e
+        [500, e.message]
       end
     end
   end
