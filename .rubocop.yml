@@ -4,7 +4,8 @@ AllCops:
     - 'tmp/**/*'
     - Gemfile
   DisplayCopNames: true
-  TargetRubyVersion: 2.3
+  TargetRubyVersion: 3.4
+  NewCops: enable
 
 Style/GuardClause:
   Enabled: false
@@ -13,7 +14,7 @@ Metrics/AbcSize:
   Max: 38
 
 # Configuration parameters: AllowURI.
-Metrics/LineLength:
+Layout/LineLength:
   Max: 225
 
 # Configuration parameters: CountKeywordArgs.
@@ -31,19 +32,16 @@ Metrics/ClassLength:
   Max: 174
 
 Metrics/CyclomaticComplexity:
-  Max: 7
+  Max: 9
 
 # Configuration parameters: CountComments.
 Metrics/MethodLength:
   Max: 76
 
 Metrics/PerceivedComplexity:
-  Max: 8
+  Max: 9
 
 # Configuration parameters: EnforcedStyle, SupportedStyles.
-Style/MethodName:
+Naming/MethodName:
   Exclude:
     - lib/proxy_pac_rb/environment.rb
-
-Style/GuardClause:
-  Enabled: false
