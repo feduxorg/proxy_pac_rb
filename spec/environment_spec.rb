@@ -7,6 +7,15 @@ RSpec.describe ProxyPacRb::Environment do
   let(:time) { '1970-01-01 00:00:00' }
   let(:environment) { Environment.new(client_ip: client_ip, time: time) }
 
+  # do not depend on the DNS of the machine running the tests
+  before do
+    allow(Resolv).to receive(:each_address) do |name, &block|
+      addresses = { 'localhost' => '127.0.0.1', 'www.example.net' => '93.184.216.34' }
+      address = name =~ /\A[\d.]+\z/ ? name : addresses[name]
+      block.call(address) if address
+    end
+  end
+
   describe '#initialize' do
     context 'when valid ip address is given' do
       it { expect { environment }.not_to raise_error }
@@ -198,13 +207,7 @@ RSpec.describe ProxyPacRb::Environment do
 
   describe '#alert' do
     context 'when message is given' do
-      let(:result) do
-        capture(:stderr) do
-          environment.alert('message')
-        end.chomp
-      end
-
-      it { expect(result).to eq 'message' }
+      it { expect { environment.alert('message') }.to output("message\n").to_stderr }
     end
   end
 

@@ -1,7 +1,8 @@
-# encoding: utf-8
 # frozen_string_literal: true
+
 require 'aruba/rspec'
 
 Aruba.configure do |config|
-  config.working_directory = 'tmp/rspec'
+  # specs pass the absolute path of files to the code under test
+  config.allow_absolute_paths = true
 end

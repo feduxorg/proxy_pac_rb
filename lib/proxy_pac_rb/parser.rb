@@ -18,9 +18,11 @@ module ProxyPacRb
 
     public
 
-    def initialize(*args)
-      if args.first.is_a? Hash
-        @parser = ProxyPacParser.new(**args.first)
+    def initialize(*args, **options)
+      options = args.first if args.first.is_a? Hash
+
+      if args.empty? || args.first.is_a?(Hash)
+        @parser = ProxyPacParser.new(**options)
       else
         $stderr.puts 'Deprecated: Use of positional parameters. Please use named parameters: environment: Environment.new.'
         @parser = ProxyPacParser.new(environment: args.first)

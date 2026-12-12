@@ -1,4 +1,8 @@
 # frozen_string_literal: true
+
 source 'https://rubygems.org'
 
-gem 'proxy_pac_rb'
+gem 'mini_racer', platforms: :ruby
+gem 'proxy_pac_rb', '~> 4.0'
+gem 'rake'
+gem 'therubyrhino', platforms: :jruby

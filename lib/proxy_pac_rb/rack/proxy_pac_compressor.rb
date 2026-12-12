@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 require 'proxy_pac_rb'
 require 'rack'
+require 'proxy_pac_rb/rack/middleware'
 
 module ProxyPacRb
   module Rack
@@ -19,9 +20,11 @@ module ProxyPacRb
     # use ProxyPacRb::Rack::ProxyPacCompressor
     #
     class ProxyPacCompressor
+      include Middleware
+
       private
 
-      attr_reader :compressor, :loader, :enabled, :options
+      attr_reader :app, :compressor, :loader, :enabled
 
       public
 
@@ -38,38 +41,20 @@ module ProxyPacRb
                         ProxyPacRb::ProxyPacCompressor.new(options: options)
                       end
 
-        @loader     = ProxyPacRb::ProxyPacLoader.new
+        @loader     = ProxyPacRb::ProxyPacStringLoader.new
         @enabled    = enabled
       end
 
-      def call(env)
-        status, headers, body = @app.call(env)
+      private
 
-        return [status, headers, body] if enabled == false
-        return [status, headers, body] unless headers.key?('Content-Type') \
-          && %r{application/x-ns-proxy-autoconfig} === headers['Content-Type']
+      def process(status, content)
+        proxy_pac = string_to_proxy_pac(content)
 
-        content = []
-        body.each { |part| content << part }
-        content = content.join
+        compressor.compress(proxy_pac)
 
-        begin
-          proxy_pac = ProxyPacFile.new(source: content)
-
-          loader.load(proxy_pac)
-          compressor.compress(proxy_pac)
-
-          content = proxy_pac.content
-        rescue => err
-          status  = 500
-          content = err.message
-        end
-
-        headers['Content-Length'] = content.bytesize.to_s if headers['Content-Length']
-
-        [status, headers, [content]]
-      ensure
-        body.close if body.respond_to? :close
+        [status, proxy_pac.content]
+      rescue StandardError => e
+        [500, e.message]
       end
     end
   end

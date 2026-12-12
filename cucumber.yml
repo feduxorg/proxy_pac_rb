@@ -1,2 +1,2 @@
-default: --tags @wip:3 --tags ~@broken --tags ~@broken-external
-all: --tags ~@wip --tags ~@broken --tags ~@broken-external
+default: --tags "@wip and not @broken and not @broken-external" --wip
+all: --tags "not @wip and not @broken and not @broken-external"

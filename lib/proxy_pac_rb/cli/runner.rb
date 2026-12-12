@@ -5,6 +5,11 @@ module ProxyPacRb
   module Cli
     # Run command
     class Runner < Thor
+      # exit with a non zero status on usage errors
+      def self.exit_on_failure?
+        true
+      end
+
       map '-v' => :version
       map '--version' => :version
 

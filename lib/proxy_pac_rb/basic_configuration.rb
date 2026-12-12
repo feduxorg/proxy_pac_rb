@@ -2,7 +2,7 @@
 module ProxyPacRb
   # Basic configuration for ProxyPacRb
   class BasicConfiguration
-    include Contracts
+    include Contracts::Core
 
     # A configuration option
     class Option

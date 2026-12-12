@@ -41,6 +41,7 @@ Feature: Resolve proxy
     PROXY localhost:3128
     """
 
+  @webserver
   Scenario: Existing proxy.pac with url
     Given a file named "proxy.pac" with:
     """
@@ -73,6 +74,7 @@ Feature: Resolve proxy
     """
     No value provided for required options '--urls'
     """
+    And the exit status should be 1
 
   Scenario: Missing proxy parameter
     Given a file named "proxy.pac" with:

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 require 'proxy_pac_rb'
 require 'rack'
+require 'proxy_pac_rb/rack/middleware'
 
 module ProxyPacRb
   module Rack
@@ -18,9 +19,11 @@ module ProxyPacRb
     # require 'proxy_pac_rb/rack/proxy_pac_linter'
     # use ProxyPacRb::Rack::ProxyPacLinter
     class ProxyPacLinter
+      include Middleware
+
       private
 
-      attr_reader :linter, :loader, :enabled
+      attr_reader :app, :linter, :loader, :enabled
 
       public
 
@@ -30,35 +33,20 @@ module ProxyPacRb
       )
         @app     = app
         @linter  = ProxyPacRb::ProxyPacLinter.new(silent: true)
-        @loader  = ProxyPacRb::ProxyPacLoader.new
+        @loader  = ProxyPacRb::ProxyPacStringLoader.new
         @enabled = enabled
       end
 
-      def call(env)
-        status, headers, body = @app.call(env)
+      private
 
-        return [status, headers, body] if enabled == false
-        return [status, headers, body] unless headers.key?('Content-Type') \
-          && %r{application/x-ns-proxy-autoconfig} === headers['Content-Type']
+      def process(status, content)
+        proxy_pac = string_to_proxy_pac(content)
 
-        content = []
-        body.each { |part| content << part }
-        content = content.join
-
-        proxy_pac = ProxyPacFile.new(source: content)
-
-        loader.load(proxy_pac)
         linter.lint(proxy_pac)
 
-        unless proxy_pac.valid?
-          status  = 500
-          content = proxy_pac.message
-          headers['Content-Length'] = content.bytesize.to_s if headers['Content-Length']
-        end
+        return [status, content] if proxy_pac.valid?
 
-        [status, headers, [content]]
-      ensure
-        body.close if body.respond_to?(:close)
+        [500, proxy_pac.message]
       end
     end
   end

@@ -37,8 +37,10 @@ module ProxyPacRb
 
   # Load proxy pac from string
   class ProxyPacStringLoader
+    include Encoding
+
     def load(proxy_pac)
-      proxy_pac.content = proxy_pac.source.to_s.chomp
+      proxy_pac.content = encode(proxy_pac.source.to_s).chomp
       proxy_pac.type = :string
 
       self
@@ -66,8 +68,11 @@ module ProxyPacRb
 
   # Load proxy pac from file
   class ProxyPacFileLoader
+    include Encoding
+
     def load(proxy_pac)
-      content = ::File.read(proxy_pac.source.to_s).chomp
+      # read binary to be independent from the locale of the process
+      content = encode(::File.binread(proxy_pac.source.to_s)).chomp
 
       proxy_pac.content = content
       proxy_pac.type    = :file
@@ -84,6 +89,8 @@ module ProxyPacRb
 
   # Load proxy pac from url
   class ProxyPacUriLoader
+    include Encoding
+
     def load(proxy_pac)
       proxy_pac.content = download_proxy_pac(proxy_pac.source.to_s)
       proxy_pac.type    = :url
@@ -104,8 +111,9 @@ module ProxyPacRb
     private
 
     def download_proxy_pac(url)
-      Excon.defaults[:middlewares] << Excon::Middleware::RedirectFollower
-      Excon.get(url).body.chomp
+      middlewares = Excon.defaults[:middlewares] | [Excon::Middleware::RedirectFollower]
+
+      encode(Excon.get(url, middlewares: middlewares).body).chomp
     end
   end
 end

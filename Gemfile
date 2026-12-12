@@ -1,65 +1,32 @@
 # frozen_string_literal: true
+
 source 'https://rubygems.org'
 
-# Specify your gem's dependencies in local_pac.gemspec
 gemspec
 
-group :debug do
-  gem 'pry'
-  gem 'byebug'
-
-  gem 'pry-doc', require: false
-  gem 'pry-byebug', require: false
-end
+# JavaScript runtimes. Users of the gem install one of these themselves.
+gem 'mini_racer', '~> 0.22', platforms: :ruby
+gem 'therubyrhino', '~> 2.1', require: 'rhino', platforms: :jruby
 
 group :development, :test do
-  gem 'middleman', require: false
-  gem 'aruba', require: false
-  gem 'awesome_print', require: 'ap'
-  gem 'bundler', require: false
-  gem 'command_exec', require: false
-  gem 'coveralls', require: false
-  gem 'cucumber', require: false
-  gem 'erubis'
-  gem 'fedux_org-stdlib', require: false
-  gem 'filegen'
-  gem 'foreman', require: false
-  gem 'fuubar', require: false
-  gem 'github-markup'
-  gem 'inch', require: false
-  gem 'launchy', require: false
-  gem 'license_finder'
-  gem 'rack'
-  gem 'rake', require: false
-  gem 'redcarpet', require: false
-  gem 'rubocop', require: false
+  gem 'aruba', '~> 3.0', require: false
+  gem 'cucumber', '~> 12.0', require: false
+  gem 'fuubar', '~> 2.5', require: false
+  gem 'rack', '~> 3.2'
+  gem 'rack-test', '~> 2.2', require: false
+  gem 'rackup', '~> 2.3', require: false
+  gem 'rake', '~> 13.4', require: false
+  gem 'rspec', '~> 3.13', require: false
+  gem 'rubocop', '~> 1.93', require: false
   gem 'simplecov', require: false
-  gem 'sinatra', require: 'sinatra/base'
-  gem 'tmrb', require: false
-  gem 'versionomy', require: false
-  gem 'yard', require: false
-  gem 'rspec', require: false
-  gem 'webmock', require: false
-  gem 'rack-test', require: false
+  gem 'sinatra', '~> 4.2', require: 'sinatra/base'
+  gem 'webmock', '~> 3.25', require: false
+  gem 'webrick', '~> 1.9', require: false
+  gem 'yard', '~> 0.9', require: false
 end
 
-group :profile do
-  gem 'ruby-prof'
-end
-
-group :runtimes do
-  # mini_racer & therubyracer can't sit in the same gemfile
-  # uncomment the needed one and comment the other
-  #
-  group :mini_racer do
-    gem 'mini_racer', require: 'mini_racer'
-  end
-
-  # group :therubyracer do
-  #   gem 'therubyracer', require: 'v8'
-  # end
-
-  group :therubyrhino do
-    gem 'therubyrhino', require: 'rhino', platform: :jruby
-  end
+group :debug do
+  gem 'byebug'
+  gem 'pry'
+  gem 'pry-byebug', require: false
 end

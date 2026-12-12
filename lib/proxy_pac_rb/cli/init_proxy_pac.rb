@@ -31,14 +31,12 @@ module ProxyPacRb
 
         append_file 'Gemfile', <<~EOS
         group :development, :test do
-          gem 'aruba', require: false
+          gem 'aruba', '~> 3.0', require: false
 
           gem 'pry'
           gem 'pry-byebug'
-          gem 'pry-stack_explorer'
-          gem 'pry-doc'
 
-          gem 'rspec', '~>3.0'
+          gem 'rspec', '~> 3.13'
           gem 'fuubar'
         end
         EOS
@@ -72,8 +70,7 @@ module ProxyPacRb
         directory 'build/middleman', './'
 
         append_file 'Gemfile', <<~EOS
-        gem 'middleman', '~>3.3.10'
-        gem 'therubyracer'
+        gem 'middleman', '~> 4.6'
         EOS
 
         append_file 'Rakefile', <<~EOS

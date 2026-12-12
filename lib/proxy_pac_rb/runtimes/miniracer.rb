@@ -41,52 +41,26 @@ module ProxyPacRb
 
       private
 
-      def strip_functions!(value)
-        if Array === value
-          value.map! do |v|
-            if MiniRacer::JavaScriptFunction === value
-              nil
-            else
-              strip_functions!(v)
-            end
-          end
-        elsif Hash === value
-          value.each do |k, v|
-            if MiniRacer::JavaScriptFunction === v
-              value.delete k
-            else
-              value[k] = strip_functions!(v)
-            end
-          end
-          value
-        elsif MiniRacer::JavaScriptFunction === value
-          nil
-        else
-          value
-        end
+      # mini_racer omits functions within arrays and objects by itself, only a
+      # function returned directly needs to be removed
+      def translate
+        value = yield
+        value.is_a?(::MiniRacer::JavaScriptFunction) ? nil : value
+      rescue ::MiniRacer::RuntimeError => e
+        raise with_backtrace(ProgramError.new(e.message), e.backtrace.map { |line| clean(line) })
+      rescue ::MiniRacer::ParseError => e
+        raise with_backtrace(RuntimeError.new(e.message), ['(proxypac):1'] + e.backtrace)
       end
 
-      def translate
-        strip_functions! yield
-      rescue MiniRacer::RuntimeError => e
-        ex = ProgramError.new e.message
-        if backtrace = e.backtrace # rubocop:disable Lint/AssignmentInCondition
-          backtrace = backtrace.map do |line|
-            if line =~ /JavaScript at/
-              line.sub('JavaScript at ', '')
-                  .sub('<anonymous>', '(proxypac)')
-                  .strip
-            else
-              line
-            end
-          end
-          ex.set_backtrace backtrace
-        end
-        raise ex
-      rescue MiniRacer::ParseError => e
-        ex = RuntimeError.new e.message
-        ex.set_backtrace(['(proxypac):1'] + e.backtrace)
-        raise ex
+      def clean(line)
+        return line unless line.include?('JavaScript at')
+
+        line.sub('JavaScript at ', '').sub('<anonymous>', '(proxypac)').strip
+      end
+
+      def with_backtrace(error, backtrace)
+        error.set_backtrace(backtrace)
+        error
       end
     end
 

@@ -12,6 +12,8 @@ RSpec.describe ProxyPacRb::Rack::ProxyPacCompressor, type: :rack_test do
   context 'when valid proxy pac is given' do
     let(:app) do
       a = Class.new(Sinatra::Base) do
+        set :host_authorization, permitted_hosts: []
+
         before do
           content_type 'application/x-ns-proxy-autoconfig'
         end
@@ -41,6 +43,8 @@ RSpec.describe ProxyPacRb::Rack::ProxyPacCompressor, type: :rack_test do
 
     let(:app) do
       a = Class.new(Sinatra::Base) do
+        set :host_authorization, permitted_hosts: []
+
         before do
           content_type 'application/x-ns-proxy-autoconfig'
         end

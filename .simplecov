@@ -1,8 +1,10 @@
-SimpleCov.start do
-  add_filter "/features/"
-  add_filter "/spec/"
-  add_filter "/tmp"
-  add_filter "/vendor"
-  
-  add_group "lib", "lib"
+# frozen_string_literal: true
+
+SimpleCov.configure do
+  skip '/features/'
+  skip '/spec/'
+  skip '/tmp'
+  skip '/vendor'
+
+  group 'lib', 'lib'
 end

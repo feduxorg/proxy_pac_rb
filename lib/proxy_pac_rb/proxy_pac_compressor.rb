@@ -62,7 +62,7 @@ module ProxyPacRb
     end
 
     def compress(proxy_pac)
-      proxy_pac.content = Uglifier.new(options).compile(proxy_pac.content)
+      proxy_pac.content = Terser.new(options).compile(proxy_pac.content)
     end
   end
 end

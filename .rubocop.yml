@@ -1,47 +1,50 @@
 inherit_from: .rubocop_todo.yml
+
 AllCops:
   Exclude:
     - 'tmp/**/*'
+    - 'vendor/**/*'
     - Gemfile
   DisplayCopNames: true
-  TargetRubyVersion: 3.4
   NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.3
 
-Style/GuardClause:
-  Enabled: false
+Layout/LineLength:
+  Max: 225
 
 Metrics/AbcSize:
   Max: 38
 
-# Configuration parameters: AllowURI.
-Layout/LineLength:
-  Max: 225
-
-# Configuration parameters: CountKeywordArgs.
-Metrics/ParameterLists:
-  Max: 6
-
-Style/CaseEquality:
-  Enabled: false
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - '*.gemspec'
 
 Metrics/BlockNesting:
   Max: 4
 
-# Configuration parameters: CountComments.
 Metrics/ClassLength:
   Max: 174
 
 Metrics/CyclomaticComplexity:
   Max: 9
 
-# Configuration parameters: CountComments.
 Metrics/MethodLength:
   Max: 76
+
+Metrics/ParameterLists:
+  Max: 6
 
 Metrics/PerceivedComplexity:
   Max: 9
 
-# Configuration parameters: EnforcedStyle, SupportedStyles.
 Naming/MethodName:
   Exclude:
     - lib/proxy_pac_rb/environment.rb
+
+Style/CaseEquality:
+  Enabled: false
+
+Style/GuardClause:
+  Enabled: false
