@@ -21,3 +21,6 @@ vendor/bundle
 **/.tmp/*
 !.tmp/keep
 .mcp.local.json
+
+# Human partner profile: personal, never committed
+AGENTS.local.md
