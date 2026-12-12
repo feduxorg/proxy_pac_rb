@@ -27,7 +27,8 @@ bundle exec rake test:cucumber # features, runs the "all" profile
 bundle exec cucumber           # features tagged "@wip" only
 script/test                    # same as "rake test"
 script/console                 # interactive console
-bundle exec rake release       # tag, push and publish the version in version.rb
+docker build -t proxy_pac_rb . # build the docker image
+script/smoke_test_image proxy_pac_rb  # check the image
 ```
 
 ## Test
@@ -38,6 +39,23 @@ bundle exec cucumber features/resolve_proxy.feature
 ```
 
 Scenarios tagged `@webserver` start a web server on `127.0.0.1:65535`.
+
+## Release
+
+1. Update `lib/proxy_pac_rb/version.rb` and `History.md`, merge to `master`.
+2. Tag that commit and push the tag: `git tag v4.0.0 && git push origin v4.0.0`.
+
+`.github/workflows/release.yml` then runs the CI suite, publishes the gem to
+rubygems.org and the image to `ghcr.io/feduxorg/proxy_pac_rb` (amd64, arm64).
+
+Needed once:
+
+- rubygems.org, gem `proxy_pac_rb`, "Trusted publishers": add a GitHub Actions
+  publisher with owner `feduxorg`, repository `proxy_pac_rb`, workflow
+  `release.yml` and environment `release`.
+- GitHub, after the first release: set the visibility of the package
+  `proxy_pac_rb` to public.
+- Optional: add required reviewers to the GitHub environment `release`.
 
 ## Conventions
 

@@ -1,0 +1,8 @@
+# .git is needed by the gemspec
+.claude
+.tmp
+coverage
+pkg
+tmp
+vendor
+Gemfile.lock

@@ -11,6 +11,7 @@
   * On JRuby compressing needs Node.js and EXECJS_RUNTIME=Node
   New:
   * Support the mini_racer runtime (#9)
+  * Docker image on ghcr.io/feduxorg/proxy_pac_rb
   Fixes:
   * Every evaluation of a proxy.pac failed with "uninitialized constant
     ProxyPacRb::Encoding::UTF_8"

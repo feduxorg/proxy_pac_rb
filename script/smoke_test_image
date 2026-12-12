@@ -1,0 +1,23 @@
+#!/bin/sh
+# Check that the commands of pprb work within the docker image
+#
+# Usage: script/smoke_test_image IMAGE
+set -eu
+
+image=$1
+pac='function FindProxyForURL(url, host) { return "PROXY proxy.example.com:3128"; }'
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+
+printf '%s\n' "$pac" > "$dir/proxy.pac"
+chmod 755 "$dir"
+
+run() {
+  docker run --rm --user "$(id -u):$(id -g)" -v "$dir:/work" "$image" "$@" 2>&1
+}
+
+run version
+run lint proxy_pac -p proxy.pac | grep 'is valid'
+run find proxy -p proxy.pac -u http://example.org | grep 'PROXY proxy.example.com:3128'
+run compress proxy_pac -p proxy.pac
+test -s "$dir/proxy.pac.out"

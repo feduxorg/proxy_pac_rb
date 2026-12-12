@@ -20,7 +20,7 @@ Gem::Specification.new do |spec|
     'rubygems_mfa_required' => 'true'
   }
 
-  spec.files         = `git ls-files -z`.split("\x0").reject { |f| f.match?(%r{\A(\.|spec/|features/|tmp/|doc/|config/|AGENTS\.md|REQUIREMENT\.md|cucumber\.yml|script/)}) }
+  spec.files         = `git ls-files -z`.split("\x0").reject { |f| f.match?(%r{\A(\.|spec/|features/|tmp/|doc/|config/|Dockerfile|AGENTS\.md|REQUIREMENT\.md|cucumber\.yml|script/)}) }
   spec.bindir        = 'bin'
   spec.executables   = ['pprb']
   spec.require_paths = ['lib']

@@ -27,6 +27,18 @@ Or install it yourself as:
     $ gem install proxy_pac_rb
 
 
+## Docker
+
+The image contains `pprb` and the JavaScript runtime. Mount the directory with
+your proxy.pac to `/work`:
+
+```bash
+docker run --rm -v "$PWD:/work" ghcr.io/feduxorg/proxy_pac_rb lint proxy_pac -p proxy.pac
+```
+
+Commands which write files, like `compress` and `init`, need your user id to
+own the result: add `--user "$(id -u):$(id -g)"`.
+
 ## Requirements
 
 * Ruby 3.3 or newer
