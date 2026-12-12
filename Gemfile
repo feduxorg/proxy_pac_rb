@@ -36,7 +36,6 @@ group :development, :test do
   gem 'simplecov', require: false
   gem 'sinatra', require: 'sinatra/base'
   gem 'tmrb', require: false
-  gem 'travis-lint', require: false
   gem 'versionomy', require: false
   gem 'yard', require: false
   gem 'rspec', require: false
