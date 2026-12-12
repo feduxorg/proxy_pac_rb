@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.license  = 'MIT'
   spec.metadata = {
     'source_code_uri' => spec.homepage,
-    'changelog_uri' => "#{spec.homepage}/blob/master/History.md",
+    'changelog_uri' => "#{spec.homepage}/blob/main/History.md",
     'rubygems_mfa_required' => 'true'
   }
 

@@ -42,7 +42,7 @@ Scenarios tagged `@webserver` start a web server on `127.0.0.1:65535`.
 
 ## Release
 
-1. Update `lib/proxy_pac_rb/version.rb` and `History.md`, merge to `master`.
+1. Update `lib/proxy_pac_rb/version.rb` and `History.md`, merge to `main`.
 2. Tag that commit and push the tag: `git tag v4.0.0 && git push origin v4.0.0`.
 
 `.github/workflows/release.yml` then runs the CI suite, publishes the gem to

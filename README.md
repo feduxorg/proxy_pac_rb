@@ -67,14 +67,14 @@ proxies and linting work with Rhino alone.
 
 ```bash
 # Download via curl and parse pac
-curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac
 pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p sample.pac -u https://github.com
 
 # Or download via pprb directly and parse pac #2
-pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac -u https://github.com
+pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac -u https://github.com
 
 # Or download this example if you are behind a coporate proxy via pprb directly and parse pac #3
-pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac -u https://github.com --use-proxy
+pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac -u https://github.com --use-proxy
 
 # =>                url: result
 # => https://github.com: DIRECT
@@ -87,7 +87,7 @@ transferred to download the proxy.pac.
 
 ```bash
 # Download pac
-curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac
 
 # Compress pac
 pprb compress proxy_pac -p sample.pac
@@ -99,7 +99,7 @@ You can lint a proxy.pac with `pprb` to check a proxy.pac before deploying it.
 
 ```bash
 # Download pac
-curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac
 
 # Lint pac
 pprb lint proxy_pac -p sample.pac
@@ -207,14 +207,14 @@ code snippet captured from the `middleman`-configuration file `config.rb`:
 ```ruby
 require 'proxy_pac_rb'
 
-file = ProxyPacRb::Parser.new.parse('https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac')
+file = ProxyPacRb::Parser.new.parse('https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac')
 file.find('https://github.com')        # => "DIRECT"
 ```
 
 *Load from filesystem*
 
 ```bash
-curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample.pac
 ```
 
 ```ruby
@@ -244,11 +244,11 @@ file.find('http://localhost') # => "DIRECT"
 require 'proxy_pac_rb'
 
 environment = ProxyPacRb::Environment.new(client_ip: '127.0.0.1')
-file = ProxyPacRb::Parser.new(environment: environment).parse('https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample2.pac')
+file = ProxyPacRb::Parser.new(environment: environment).parse('https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample2.pac')
 file.find('https://github.com')        # => "PROXY localhost:8080"
 
 environment = ProxyPacRb::Environment.new(client_ip: '127.0.0.2')
-file = ProxyPacRb::Parser.new(environment: environment).parse('https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample2.pac')
+file = ProxyPacRb::Parser.new(environment: environment).parse('https://github.com/feduxorg/proxy_pac_rb/raw/main/files/sample2.pac')
 file.find('https://github.com')        # => "DIRECT"
 ```
 
