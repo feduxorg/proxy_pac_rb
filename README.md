@@ -1,14 +1,11 @@
 # Proxy Pac Rb
 
-[![Code Climate](https://codeclimate.com/github/fedux-org/proxy_pac_rb.png)](https://codeclimate.com/github/fedux-org/proxy_pac_rb)
-[![Coverage Status](https://coveralls.io/repos/fedux-org/proxy_pac_rb/badge.png?branch=master)](https://coveralls.io/r/fedux-org/proxy_pac_rb?branch=master)
+[![CI](https://github.com/feduxorg/proxy_pac_rb/actions/workflows/ci.yml/badge.svg)](https://github.com/feduxorg/proxy_pac_rb/actions/workflows/ci.yml)
 [![Gem Version](https://badge.fury.io/rb/proxy_pac_rb.png)](http://badge.fury.io/rb/proxy_pac_rb)
 [![Downloads](http://img.shields.io/gem/dt/proxy_pac_rb.svg?style=flat)](http://rubygems.org/gems/proxy_pac_rb)
 
 
-`proxy_pac_rb` is a gem to compress, lint and parse [proxy auto-config](http://en.wikipedia.org/wiki/Proxy_auto-config
-) files. It comes with a cli program, some rack middlewares and can be used from within ruby scripts as well
-. `proxy_pac_rb` uses a JavaScript runtime to evaulate a proxy auto-config file the same way a browser does to determine what proxy (if any at all) should a program use to connect to a server. You must install on of the supported JavaScript runtimes: [miniracer](https://github.com/rubyjs/mini_racer), [therubyracer](https://rubygems.org/gems/therubyracer) or [therubyrhino](https://rubygems.org/gems/therubyrhino/).
+`proxy_pac_rb` is a gem to compress, lint and parse [proxy auto-config](http://en.wikipedia.org/wiki/Proxy_auto-config) files. It comes with a cli program, some rack middlewares and can be used from within ruby scripts as well. `proxy_pac_rb` uses a JavaScript runtime to evaluate a proxy auto-config file the same way a browser does to determine what proxy (if any at all) should a program use to connect to a server. You must install one of the supported JavaScript runtimes: [mini_racer](https://github.com/rubyjs/mini_racer) or [therubyrhino](https://rubygems.org/gems/therubyrhino/).
 
 Big thanks to [sstephenson](https://github.com/sstephenson)'s [execjs](https://github.com/sstephenson/execjs) for the
 runtime wrapper code and to
@@ -32,11 +29,14 @@ Or install it yourself as:
 
 ## Requirements
 
-After installing the `proxy_pac_rb` gem you must install a JavaScript runtime. Compatible runtimes include:
+* Ruby 3.3 or newer
+* A JavaScript runtime, which you need to install in addition to `proxy_pac_rb`:
+  * [mini_racer](https://github.com/rubyjs/mini_racer) - minimal, modern embedded V8 (MRI)
+  * [therubyrhino](https://rubygems.org/gems/therubyrhino/) - Mozilla Rhino (JRuby)
 
-* [therubyracer](https://rubygems.org/gems/therubyracer) Google V8 embedded within Ruby
-* [therubyrhino](https://rubygems.org/gems/therubyrhino/) Mozilla Rhino embedded within JRuby
-* [miniracer](https://github.com/rubyjs/mini_racer) Minimal, modern embedded V8 for Ruby
+On JRuby, compressing needs an ES2015 capable runtime, which Rhino is not.
+Install [Node.js](https://nodejs.org) and set `EXECJS_RUNTIME=Node`. Finding
+proxies and linting work with Rhino alone.
 
 ## Usage
 
@@ -55,14 +55,14 @@ After installing the `proxy_pac_rb` gem you must install a JavaScript runtime. C
 
 ```bash
 # Download via curl and parse pac
-curl -L -o sample.pac https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
 pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p sample.pac -u https://github.com
 
 # Or download via pprb directly and parse pac #2
-pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac -u https://github.com
+pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac -u https://github.com
 
 # Or download this example if you are behind a coporate proxy via pprb directly and parse pac #3
-pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac -u https://github.com --use-proxy
+pprb find proxy -c 127.0.0.1 -t "2014-03-09 12:00:00" -p https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac -u https://github.com --use-proxy
 
 # =>                url: result
 # => https://github.com: DIRECT
@@ -75,7 +75,7 @@ transferred to download the proxy.pac.
 
 ```bash
 # Download pac
-curl -L -o sample.pac https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
 
 # Compress pac
 pprb compress proxy_pac -p sample.pac
@@ -87,7 +87,7 @@ You can lint a proxy.pac with `pprb` to check a proxy.pac before deploying it.
 
 ```bash
 # Download pac
-curl -L -o sample.pac https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
 
 # Lint pac
 pprb lint proxy_pac -p sample.pac
@@ -132,36 +132,6 @@ Make sure the content is served with `"Content-Type":
 'application/x-ns-proxy-autoconfig'`. Otherwise the content is ignored by both
 middlewares.
 
-#### Warning
-
-The linter-`rack`-middleware needs to be activated before ANY other
-middleman-extension, `rack`-middleware or whatever framework you are using
-can instantiate the `V8`-runtime! Only the first time the
-`V8`-javascript-engine - aka `therubyracer` - is instantiated, it is possible to
-create a binding to ruby code. Every other `V8`-object created later re-uses
-this binding.
-
-You might an error like this if you ignore this warning!
-
-```bash
-error  build/proxy.pac
-Unexpected token: name (is) (line: 1, col: 10, pos: 10)
-
-Error
-    at new JS_Parse_Error (<eval>:2359:10623)
-    at js_error (<eval>:2359:10842)
-    at croak (<eval>:2359:19086)
-    at token_error (<eval>:2359:19223)
-    at unexpected (<eval>:2359:19311)
-    at semicolon (<eval>:2359:19784)
-    at simple_statement (<eval>:2359:22580)
-    at <eval>:2359:20553
-    at <eval>:2359:19957
-    at <eval>:2359:31968
-There were errors during this build
-```
-
-
 #### Linter Middleware
 
 ```ruby
@@ -176,13 +146,13 @@ require 'proxy_pac_rb/rack/proxy_pac_compressor'
 use ProxyPacRb::Rack::ProxyPacCompressor
 ```
 
-If you need to change some settings, please pass it a `options`-parameter.
-Please see the (`uglifier`)[https://github.com/lautis/uglifier] for more
-information about this.
+If you need to change some settings, please pass it an `options`-parameter.
+Please see [`terser`](https://github.com/ahorek/terser-ruby) for more
+information about them.
 
 ```ruby
 require 'proxy_pac_rb/rack/proxy_pac_compressor'
-use ProxyPacRb::Rack::ProxyPacCompressor.new(options: {})
+use ProxyPacRb::Rack::ProxyPacCompressor, options: { output: { beautify: false } }
 ```
 
 #### Using "rack"-middleware with "middleman"
@@ -206,13 +176,15 @@ code snippet captured from the `middleman`-configuration file `config.rb`:
   
   # This provides an uncompressed copy of the proxy.pac to make it
   # possible for your support to review it by hand
+  source_dir = File.join(root, config[:source])
+
   Dir.glob(File.join(source_dir, '**', '*.pac*')).each do |f|
     # Path should be relative to source dir
     relative_path = Pathname.new(f).relative_path_from(Pathname.new(source_dir))
     relative_path = relative_path.to_s.gsub(/(?<path>.*\.pac)\..*/, '\k<path>')
 
     # "text/plain" prevents the middlewares to handle it
-    proxy(format('%s.raw', relative_path), relative_path, content_type: 'text/plain', layout: false)
+    proxy(format('%s.raw', relative_path), "/#{relative_path}", content_type: 'text/plain', layout: false)
   end
   ```
 
@@ -223,14 +195,14 @@ code snippet captured from the `middleman`-configuration file `config.rb`:
 ```ruby
 require 'proxy_pac_rb'
 
-file = ProxyPacRb::Parser.new.parse('https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac')
+file = ProxyPacRb::Parser.new.parse('https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac')
 file.find('https://github.com')        # => "DIRECT"
 ```
 
 *Load from filesystem*
 
 ```bash
-curl -L -o sample.pac https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample.pac
+curl -L -o sample.pac https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample.pac
 ```
 
 ```ruby
@@ -260,11 +232,11 @@ file.find('http://localhost') # => "DIRECT"
 require 'proxy_pac_rb'
 
 environment = ProxyPacRb::Environment.new(client_ip: '127.0.0.1')
-file = ProxyPacRb::Parser.new(environment).parse('https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample2.pac')
+file = ProxyPacRb::Parser.new(environment: environment).parse('https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample2.pac')
 file.find('https://github.com')        # => "PROXY localhost:8080"
 
 environment = ProxyPacRb::Environment.new(client_ip: '127.0.0.2')
-file = ProxyPacRb::Parser.new(environment).parse('https://github.com/fedux-org/proxy_pac_rb/raw/master/files/sample2.pac')
+file = ProxyPacRb::Parser.new(environment: environment).parse('https://github.com/feduxorg/proxy_pac_rb/raw/master/files/sample2.pac')
 file.find('https://github.com')        # => "DIRECT"
 ```
 
@@ -284,11 +256,11 @@ function FindProxyForURL(url, host) {
 EOS
 
 environment = ProxyPacRb::Environment.new(time: Time.parse('2014-07-06 12:00'))
-file = ProxyPacRb::Parser.new(environment).parse(string)
+file = ProxyPacRb::Parser.new(environment: environment).parse(string)
 file.find('http://localhost') # => 'PROXY localhost:8080'
 
 environment = ProxyPacRb::Environment.new(time: Time.parse('2014-03-08 6:00'))
-file = ProxyPacRb::Parser.new(environment).parse(string)
+file = ProxyPacRb::Parser.new(environment: environment).parse(string)
 file.find('http://localhost') # => 'DIRECT'
 ```
 
@@ -571,10 +543,9 @@ If you want to contribute: fork, branch & pull request and please see
 
 ```
 bundle install
-rake test:rspec
-rake test:rubyracer
-rake test:rubyrhino
+bundle exec rake test
 ```
 
-If you want to open an issue. Please send a PR with a test describing the bug.
+See [README.dev.md](README.dev.md) for all developer commands.
 
+If you want to open an issue. Please send a PR with a test describing the bug.

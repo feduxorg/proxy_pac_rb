@@ -17,7 +17,7 @@ Here are some ways *you* can contribute:
 * by closing [issues][]
 * by reviewing patches
 
-[issues]: https://github.com/fedux-org/proxy_pac_rb/issues
+[issues]: https://github.com/feduxorg/proxy_pac_rb/issues
 
 ## Submitting an Issue
 
