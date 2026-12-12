@@ -50,9 +50,11 @@ rubygems.org and the image to `ghcr.io/feduxorg/proxy_pac_rb` (amd64, arm64).
 
 Needed once:
 
-- rubygems.org, gem `proxy_pac_rb`, "Trusted publishers": add a GitHub Actions
-  publisher with owner `feduxorg`, repository `proxy_pac_rb`, workflow
-  `release.yml` and environment `release`.
+- GitHub organization secret `RUBYGEMS_API_KEY`, shared with this repository:
+  a rubygems.org API key with the "Push rubygem" scope of an owner of
+  `proxy_pac_rb`. The gem requires MFA, so the MFA level of that account needs
+  to be "UI and gem signin": "UI and API" asks for a one time password, which
+  the workflow cannot enter.
 - GitHub, after the first release: set the visibility of the package
   `proxy_pac_rb` to public.
 - Optional: add required reviewers to the GitHub environment `release`.
