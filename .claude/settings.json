@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(superpowers:*)",
+      "Skill(fx:*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(bundle install)",
+      "Bash(bundle exec rake test*)",
+      "Bash(bundle exec rspec*)",
+      "Bash(bundle exec cucumber*)",
+      "Bash(bundle exec rubocop*)",
+      "Bash(script/test)"
+    ]
+  }
+}

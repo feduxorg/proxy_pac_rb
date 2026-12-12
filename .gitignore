@@ -3,5 +3,21 @@
 pkg/*
 coverage
 tmp/
+.tmp/
 Gemfile.lock
 .vagrant
+.worktrees/
+.claude/worktrees/
+.claude/settings.local.json
+.atk/*.local.json
+vendor/bundle
+
+# fx project setup. *.tmp also matches .tmp directories, and git never
+# re-includes a file inside an ignored directory: !.tmp/ undoes only the
+# .tmp/ and *.tmp rules above it, so add any later .tmp/ or *.tmp rule
+# above this block, never below it. **/.tmp/* ignores .tmp/ content at any
+# depth; !.tmp/keep re-includes only the root sentinel.
+!.tmp/
+**/.tmp/*
+!.tmp/keep
+.mcp.local.json
