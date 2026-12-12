@@ -50,7 +50,7 @@ rubygems.org and the image to `ghcr.io/feduxorg/proxy_pac_rb` (amd64, arm64).
 
 Needed once:
 
-- GitHub organization secret `RUBYGEMS_API_KEY`, shared with this repository:
+- GitHub organization secret `RUBYGEMS`, shared with this repository:
   a rubygems.org API key with the "Push rubygem" scope of an owner of
   `proxy_pac_rb`. The gem requires MFA, so the MFA level of that account needs
   to be "UI and gem signin": "UI and API" asks for a one time password, which
